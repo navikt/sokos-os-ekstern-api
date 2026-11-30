@@ -41,8 +41,8 @@ Håndterer innsending av tilbakekrevingsvedtak, annullering av vedtak og henting
 ### Lokal utvikling
 
 1. Kjør `./gradlew build` for å bygge prosjektet
-2. Start applikasjonen ved å kjøre main-metoden i `Application.kt`
-3. API er tilgjengelig på `http://localhost:8080/api/v1/tilbakekreving`
+2. Start applikasjonen ved å kjøre ```./gradlew run```
+3. API er tilgjengelig på http://localhost:8080/api/v1/tilbakekreving
 
 For testing:
 - Generer AzureAD token via [azure-token-generator](https://azure-token-generator.intern.dev.nav.no/) (Trenger en [trygdeetaten-bruker](https://navikt.github.io/teammob-docs/#/kom-i-gang/tilgang?id=trygdeetaten-bruker-trygdeetatenno))

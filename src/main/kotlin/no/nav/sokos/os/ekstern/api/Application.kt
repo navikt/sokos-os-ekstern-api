@@ -8,7 +8,7 @@ import no.nav.sokos.os.ekstern.api.config.ApplicationState
 import no.nav.sokos.os.ekstern.api.config.PropertiesConfig
 import no.nav.sokos.os.ekstern.api.config.applicationLifecycleConfig
 import no.nav.sokos.os.ekstern.api.config.commonConfig
-import no.nav.sokos.os.ekstern.api.config.mergeWithEnv
+import no.nav.sokos.os.ekstern.api.config.loadConfig
 import no.nav.sokos.os.ekstern.api.config.routingConfig
 import no.nav.sokos.os.ekstern.api.config.securityConfig
 
@@ -17,7 +17,7 @@ fun main() {
 }
 
 fun Application.module() {
-    PropertiesConfig.load(environment.config.mergeWithEnv())
+    PropertiesConfig.load(loadConfig())
 
     val applicationState = ApplicationState()
 

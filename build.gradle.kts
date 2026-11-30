@@ -128,6 +128,18 @@ tasks {
         dependsOn("openApiGenerate")
     }
 
+    // Local development: add only test resources to the classpath so src/test/resources/application.conf is picked up
+    named<JavaExec>("run").configure {
+        mainClass.set("no.nav.sokos.os.ekstern.api.ApplicationKt")
+        classpath = sourceSets["main"].runtimeClasspath +
+            files(
+                sourceSets.test
+                    .get()
+                    .output.resourcesDir,
+            )
+        dependsOn("processTestResources")
+    }
+
     withType<KotlinCompile>().configureEach {
         dependsOn("ktlintFormat")
         dependsOn("openApiGenerate")
