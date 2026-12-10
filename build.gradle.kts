@@ -33,6 +33,10 @@ val restAssuredVersion = "6.0.1"
 val openApiValidatorVersion = "3.0.0"
 val wireMockVersion = "3.13.2"
 
+val nettyVersion = "4.2.17.Final"
+val fasterXmlVersion = "2.23.0"
+val jacksonCoreVersion = "3.3.0"
+
 dependencies {
 
     // Ktor server
@@ -78,26 +82,14 @@ dependencies {
     testImplementation("org.wiremock:wiremock-standalone:$wireMockVersion")
 
     constraints {
-        implementation("com.fasterxml.jackson.core:jackson-core:2.22.4") {
-            because("jackson-core security fixes")
-        }
-        implementation("tools.jackson.core:jackson-core:3.2.3") {
-            because("jackson-core security fixes")
-        }
-        implementation("tools.jackson.core:jackson-databind:3.2.3") {
-            because("jackson-databind security fixes")
-        }
-    }
-}
-
-configurations.all {
-    resolutionStrategy {
-        eachDependency {
-            if (requested.group == "io.netty") {
-                useVersion("4.2.16.Final")
-                because("Multiple versions of netty has vulnerable dependencies. Affected version < 4.2.15.Final")
-            }
-        }
+        implementation("com.fasterxml.jackson.core:jackson-core:$fasterXmlVersion")
+            .because("Fix GHSA-72hv-8253-57qq")
+        implementation("tools.jackson.core:jackson-core:$jacksonCoreVersion")
+            .because("Fix CVE-2025-52999")
+        implementation("tools.jackson.core:jackson-databind:$jacksonCoreVersion")
+            .because("Fix CVE-2026-54512")
+        implementation("io.netty:$nettyVersion")
+            .because("Fix CVE-2026-118259")
     }
 }
 
