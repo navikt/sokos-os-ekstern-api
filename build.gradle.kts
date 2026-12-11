@@ -90,6 +90,8 @@ dependencies {
             .because("Fix CVE-2026-54512")
         implementation("io.netty:$nettyVersion")
             .because("Fix CVE-2026-118259")
+        implementation("io.netty:netty-handler:$nettyVersion")
+            .because("Fix CVE-2026-75595")
     }
 }
 
